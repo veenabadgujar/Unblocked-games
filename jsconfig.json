@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "checkJs": false
+  },
+  "include": [
+    "RetroBowl/mod-menu.js"
+  ],
+  "exclude": [
+    "RetroBowl/html5game/**/*.js"
+  ]
+}

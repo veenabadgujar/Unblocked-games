@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0e17">
+  <meta name="description" content="Pick a game and jump right in. Your personal arcade starts here.">
+  <title>Playroom — Your game library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "DM Sans", sans-serif;
+      color: #f4f6fb;
+      background: #0a0e17;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 82% 10%, rgba(80, 83, 219, .18), transparent 34rem),
+        radial-gradient(ellipse at 8% 52%, rgba(25, 155, 130, .10), transparent 31rem),
+        #0a0e17;
+    }
+
+    a { color: inherit; }
+
+    .page {
+      width: min(1120px, calc(100% - 64px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -.7px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(111, 240, 203, .28);
+      border-radius: 11px;
+      background: linear-gradient(145deg, rgba(53, 206, 166, .2), rgba(92, 98, 231, .23));
+      color: #76f0cb;
+      font-size: 17px;
+    }
+
+    .top-link {
+      color: #a7afc1;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color .18s ease;
+    }
+
+    .top-link:hover { color: #fff; }
+
+    main { padding: 82px 0 90px; }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 20px;
+      color: #80e9c9;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 19px;
+      height: 1px;
+      background: currentColor;
+      content: "";
+    }
+
+    h1 {
+      max-width: 700px;
+      margin: 0;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(42px, 6.4vw, 72px);
+      font-weight: 600;
+      letter-spacing: -4px;
+      line-height: 1.04;
+    }
+
+    h1 span {
+      color: #8791a8;
+      font-weight: 400;
+    }
+
+    .intro {
+      max-width: 490px;
+      margin: 20px 0 0;
+      color: #9da6b8;
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    .library-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 66px 0 18px;
+    }
+
+    .library-heading h2 {
+      margin: 0;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -.3px;
+    }
+
+    .library-count {
+      padding: 6px 10px;
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 999px;
+      color: #a7afc1;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+      gap: 20px;
+    }
+
+    .game-card {
+      display: grid;
+      grid-template-columns: 1fr;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 20px;
+      background: linear-gradient(115deg, rgba(24, 31, 47, .96), rgba(16, 21, 33, .98));
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .28);
+      transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(119, 234, 202, .32);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, .36);
+    }
+
+    .game-art {
+      position: relative;
+      height: 225px;
+      overflow: hidden;
+      background: #18251f;
+    }
+
+    .game-art::after {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(10, 14, 23, .48), transparent 50%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .game-art img {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+      object-fit: cover;
+      object-position: center;
+      transition: transform .45s ease;
+    }
+
+    .game-card:hover .game-art img { transform: scale(1.035); }
+
+    .art-label {
+      position: absolute;
+      z-index: 1;
+      top: 18px;
+      left: 18px;
+      padding: 7px 10px;
+      border: 1px solid rgba(255, 255, 255, .23);
+      border-radius: 999px;
+      background: rgba(9, 13, 20, .58);
+      color: #e8ebf2;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      backdrop-filter: blur(10px);
+    }
+
+    .game-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 26px;
+    }
+
+    .game-type {
+      margin: 0 0 12px;
+      color: #7de8c5;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .game-info h3 {
+      margin: 0;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 34px;
+      font-weight: 600;
+      letter-spacing: -1.6px;
+    }
+
+    .game-description {
+      max-width: 310px;
+      margin: 12px 0 24px;
+      color: #a3acbd;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .play-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 46px;
+      padding: 0 18px;
+      border: 1px solid rgba(132, 246, 212, .35);
+      border-radius: 10px;
+      background: linear-gradient(115deg, #76e8c1, #8ee8d7);
+      color: #092019;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 6px 24px rgba(85, 227, 181, .12);
+      transition: filter .18s ease, transform .18s ease;
+    }
+
+    .play-button:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .play-button:focus-visible, .top-link:focus-visible, .brand:focus-visible { outline: 2px solid #8cebd0; outline-offset: 4px; }
+
+    .play-icon {
+      width: 0;
+      height: 0;
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+      border-left: 7px solid currentColor;
+    }
+
+    .footnote {
+      margin: 22px 0 0;
+      color: #758095;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 700px) {
+      .page { width: min(100% - 36px, 520px); }
+      .topbar { height: 72px; }
+      main { padding: 64px 0 60px; }
+      h1 { letter-spacing: -2.5px; }
+      .library-heading { margin-top: 48px; }
+      .game-art { height: 240px; }
+      .game-info h3 { font-size: 30px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Playroom home">
+        <span class="brand-mark" aria-hidden="true">▶</span>
+        <span>playroom</span>
+      </a>
+      <a class="top-link" href="#library">My games</a>
+    </header>
+
+    <main>
+      <p class="eyebrow">Your personal arcade</p>
+      <h1>Unblocked Games<br><span>for you.</span></h1>
+      <p class="intro">Your games, all in one place. Choose what you’re in the mood for and jump straight into the action.</p>
+
+      <section id="library" aria-labelledby="library-title">
+        <div class="library-heading">
+          <h2 id="library-title">Your library</h2>
+          <span class="library-count">2 games</span>
+        </div>
+
+        <div class="game-grid">
+          <article class="game-card">
+            <div class="game-art">
+              <img src="RetroBowl/img/preview.png" alt="Retro Bowl football game with the mod menu open" fetchpriority="high">
+              <span class="art-label">Ready to play</span>
+            </div>
+            <div class="game-info">
+              <p class="game-type">Sports · Football</p>
+              <h3>Retro Bowl</h3>
+              <p class="game-description">Build your team, call the plays, and lead your franchise to the championship.</p>
+              <a class="play-button" href="RetroBowl/index.html">
+                <span class="play-icon" aria-hidden="true"></span>
+                Play Retro Bowl
+              </a>
+            </div>
+          </article>
+
+          <article class="game-card">
+            <div class="game-art">
+              <img src="DriveMad/webapp/cover.jpg" alt="Drive Mad monster truck balancing on a track" loading="lazy">
+              <span class="art-label">Ready to play</span>
+            </div>
+            <div class="game-info">
+              <p class="game-type">Racing · Driving</p>
+              <h3>Drive Mad</h3>
+              <p class="game-description">Take on tricky tracks, balance your truck, and make it to the finish line.</p>
+              <a class="play-button" href="DriveMad/index.html">
+                <span class="play-icon" aria-hidden="true"></span>
+                Play Drive Mad
+              </a>
+            </div>
+          </article>
+        </div>
+        <p class="footnote">More games can be added to your library whenever you’re ready.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
