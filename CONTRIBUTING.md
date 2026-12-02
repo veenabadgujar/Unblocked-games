@@ -56,6 +56,9 @@ Changes involving saves should be handled carefully.
 `3DFreeKick/` — 3D Free Kick game page and assets  
 `SubWaySurfers/` — Subway Surfers game page and assets  
 `Fnaf/` — Five Nights at Freddy’s game page, runtime, and assets  
+`MotoX3MSpookey/` — Moto X3M Spooky Land game page and assets  
+`BasketStars/` — Basketball Stars game launcher and cover art  
+`eaglecraft/` — Eaglercraft browser client and game assets  
 
 If the project structure changes, update this section so that it remains accurate.
 
