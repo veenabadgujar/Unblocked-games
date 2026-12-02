@@ -4,7 +4,7 @@ A fan made version of Retro Bowl with a built in mod menu.
 > [!NOTE]
 > If you fork this repository, please consider giving it a star! It helps support the project. Thank you!
 
-The game library also includes Drive Mad, available from the main page.
+The game library also includes Drive Mad, 3D Free Kick, Subway Surfers, and Five Nights at Freddy’s, available from the main page.
 
 ## Features
 

@@ -53,6 +53,9 @@ Changes involving saves should be handled carefully.
 `RetroBowl/html5game/` — Game code and assets  
 `RetroBowl/saves/` — Included starter save data  
 `DriveMad/` — Drive Mad game page and assets  
+`3DFreeKick/` — 3D Free Kick game page and assets  
+`SubWaySurfers/` — Subway Surfers game page and assets  
+`Fnaf/` — Five Nights at Freddy’s game page, runtime, and assets  
 
 If the project structure changes, update this section so that it remains accurate.
 
