@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="court" x2="0" y2="1">
+      <stop stop-color="#29224a"/>
+      <stop offset="1" stop-color="#10121f"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#ffb751" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#ffb751" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ball" x2=".8" y2="1">
+      <stop stop-color="#ffbd56"/>
+      <stop offset="1" stop-color="#ed642d"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#court)"/>
+  <ellipse cx="588" cy="210" rx="245" ry="225" fill="url(#glow)"/>
+  <path d="M0 347h800v103H0z" fill="#171a29"/>
+  <path d="M0 346h800M400 346v104M0 346a155 155 0 0 0 310 0M800 346a155 155 0 0 1-310 0" fill="none" stroke="#7d719d" stroke-width="3" opacity=".58"/>
+  <path d="M704 77h11v136h-11z" fill="#e8eaf4"/>
+  <path d="M715 87h62v9h-62z" fill="#e8eaf4"/>
+  <path d="M750 98v44c0 21-18 38-41 38s-41-17-41-38" fill="none" stroke="#ff9c4a" stroke-width="6"/>
+  <path d="M668 144h82" fill="none" stroke="#ff9c4a" stroke-width="5"/>
+  <g transform="translate(472 186) rotate(-17)">
+    <circle r="65" fill="url(#ball)" stroke="#1b1721" stroke-width="6"/>
+    <path d="M-65 0h130M0-65v130M-43-48c22 27 22 69 0 96m86-96c-22 27-22 69 0 96M-48-43c27 22 69 22 96 0m-96 86c27-22 69-22 96 0" fill="none" stroke="#35202a" stroke-width="5"/>
+  </g>
+  <g fill="#f3f1fa">
+    <circle cx="130" cy="142" r="15"/>
+    <path d="M118 160q12-9 24 0l11 57-10 5-7-31 6 54h-9l-5-40-7 40h-10l11-56-15 28-8-4 18-38Z"/>
+    <path d="m120 167-27 21 5 7 28-14m12-11 20-26 7 5-15 31-20 8" fill="none" stroke="#f3f1fa" stroke-width="8" stroke-linecap="round"/>
+    <path d="m114 240-17 37m35-37 18 37" fill="none" stroke="#f3f1fa" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <text x="35" y="69" fill="#fff" font-family="Arial, sans-serif" font-size="37" font-weight="900" letter-spacing="2">BASKETBALL</text>
+  <text x="37" y="108" fill="#ffb751" font-family="Arial, sans-serif" font-size="34" font-weight="900" letter-spacing="5">STARS</text>
+</svg>

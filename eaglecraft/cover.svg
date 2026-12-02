@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#172943"/>
+      <stop offset="1" stop-color="#5a82a4"/>
+    </linearGradient>
+    <linearGradient id="grass" x2="0" y2="1">
+      <stop stop-color="#70b94d"/>
+      <stop offset="1" stop-color="#39763a"/>
+    </linearGradient>
+    <linearGradient id="stone" x2="0" y2="1">
+      <stop stop-color="#858d9a"/>
+      <stop offset="1" stop-color="#454d5a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#sky)"/>
+  <circle cx="646" cy="93" r="44" fill="#ffe5a0" opacity=".92"/>
+  <g fill="#e6f0f3" opacity=".72">
+    <path d="M92 104h65a20 20 0 0 0 0-40 29 29 0 0 0-54-9 24 24 0 0 0-11 49Z"/>
+    <path d="M494 154h47a15 15 0 0 0 0-30 21 21 0 0 0-40-7 18 18 0 0 0-7 37Z"/>
+  </g>
+  <path d="M0 293 153 204l100 57 115-105 149 93 105-53 178 101v153H0Z" fill="#384e53" opacity=".72"/>
+  <path d="m0 307 163-92 115 68 120-95 110 88 117-62 175 100v136H0Z" fill="url(#grass)"/>
+  <path d="m0 347 154-91 124 72 120-89 111 79 117-51 174 95v88H0Z" fill="#583e32"/>
+  <g stroke="#29323a" stroke-width="3">
+    <path d="m0 347 154-91 124 72 120-89 111 79 117-51 174 95"/>
+    <path d="M154 256v91m124-19v100m120-187v87m111-8v108m117-159v106m174-11v95"/>
+  </g>
+  <g transform="translate(443 202)">
+    <path d="m0 59 58-34 60 34-60 35Z" fill="#79bd55" stroke="#29323a" stroke-width="4"/>
+    <path d="M0 59v65l58 34V94Z" fill="#76513a" stroke="#29323a" stroke-width="4"/>
+    <path d="M58 94v64l60-34V59Z" fill="#50392e" stroke="#29323a" stroke-width="4"/>
+    <path d="m18 66 40-23 42 23-42 23Z" fill="#8bd068" opacity=".8"/>
+  </g>
+  <g transform="translate(212 286)">
+    <path d="m0 31 43-25 43 25v49L43 105 0 80Z" fill="url(#stone)" stroke="#29323a" stroke-width="4"/>
+    <path d="M43 56 86 31v49l-43 25Z" fill="#424c57" stroke="#29323a" stroke-width="4"/>
+    <path d="m7 34 36-21 36 21-36 21Z" fill="#79b54e"/>
+  </g>
+  <g transform="translate(585 256)" stroke="#e5eef5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m15 132 89-103" fill="none" stroke="#855d3f" stroke-width="18"/>
+    <path d="M75 5 97-17l19 17-28 29 39 36-17 18-40-37-29 28-17-18Z" fill="#b9c9d2" stroke-width="6"/>
+  </g>
+  <text x="34" y="61" fill="#fff" font-family="Arial, sans-serif" font-size="35" font-weight="800" letter-spacing="3">EAGLERCRAFT</text>
+  <text x="36" y="94" fill="#d7edff" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="5">BROWSER SANDBOX</text>
+</svg>
